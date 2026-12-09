@@ -1,5 +1,21 @@
 # AEGIS AI v0.6 — Orbital Edition
 
+## Run from a GitHub clone
+
+This repository tracks the original eight seed fixtures. Generate the remaining 192 deterministic synthetic fixtures before running the lab:
+
+```bash
+python -m pip install -r requirements.txt
+python build_corpus.py
+python -m pytest -q
+python server.py
+```
+
+### Hosted demonstration
+
+The Render build uses `pip install -r requirements.txt && python build_corpus.py && AEGIS_CLOUD=0 python -m pytest -q`. The service runs `python server.py` with `AEGIS_CLOUD=1` and Render's assigned hostname and port. Hosted mode is scripted-only: no real tools, accounts, model endpoints or credentials. Visitor histories and approval queues are isolated by ephemeral secure-cookie sessions, capped in memory and cleared on service restart or expiration. Do not submit private data. This is an educational simulation, not a production security product or empirical LLM security benchmark.
+
+
 **Start here:** [Release notes and Windows launch guide](RELEASE_NOTES.md). The following material documents earlier engine milestones.
 
 # AEGIS AI v0.1 — security gateway prototype
